@@ -1,4 +1,5 @@
 import { useForm } from '@inertiajs/react';
+import { Wallet } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import {
@@ -16,7 +17,6 @@ import { Spinner } from '@/components/ui/spinner';
 
 type Wallet = {
     name: string;
-    balance: string;
 };
 
 export function WalletDialog() {
@@ -24,7 +24,6 @@ export function WalletDialog() {
 
     const { data, setData, post, processing, errors, reset } = useForm<Wallet>({
         name: '',
-        balance: '',
     });
 
     function submit() {
@@ -38,25 +37,27 @@ export function WalletDialog() {
 
     return (
         <Dialog open={open} onOpenChange={setOpen}>
-            <DialogTrigger asChild>
-                <Button></Button>
+            <DialogTrigger className="flex cursor-pointer items-center gap-2 font-medium">
+                <Wallet /> Wallet
             </DialogTrigger>
-            <DialogContent>
+            <DialogContent className="sm:max-w-md">
                 <DialogHeader>
                     <DialogTitle>Add Wallets</DialogTitle>
                     <DialogDescription>
                         Create your own wallet.
                     </DialogDescription>
                 </DialogHeader>
-                <form>
-                    <div className="space-y-5">
+                <form className="space-y-5">
+                    <div className="flex flex-col gap-2">
+                        <label className="font-medium">Name</label>
                         <Input
                             value={data.name}
                             onKeyDown={(e) => e.stopPropagation()}
+                            placeholder="Liburan"
                             onChange={(e) => setData('name', e.target.value)}
                         />
                         {errors.name && (
-                            <p className="text-destructive">{errors.name}</p>
+                            <p className="text-destructive text-sm">{errors.name}</p>
                         )}
                     </div>
                     <DialogFooter>

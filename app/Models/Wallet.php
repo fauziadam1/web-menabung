@@ -11,4 +11,9 @@ class Wallet extends Model
         'balance',
         'user_id',
     ];
+
+    public function target()
+    {
+        return $this->hasMany(Target::class);
+    }
 }

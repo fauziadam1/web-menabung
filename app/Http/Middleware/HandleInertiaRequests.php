@@ -2,6 +2,8 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Target;
+use App\Models\Wallet;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -42,6 +44,8 @@ class HandleInertiaRequests extends Middleware
                 'user' => $request->user(),
             ],
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
+            'wallets' => fn() => $request->user() ? Wallet::where('user_id', $request->user()->id)->get() : [],
+            'targets' => fn() => $request->user() ? Target::where('user_id', $request->user()->id)->get() : [],
         ];
     }
 }
